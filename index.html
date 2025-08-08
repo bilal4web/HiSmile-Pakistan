@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hismile™ - رازداری کی پالیسی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Hismile Lavender & Clean White -->
+    <!-- Application Structure Plan: The application is structured to make a legal document engaging and trustworthy. It begins with a clear header, followed by a "Our Promise" section featuring four interactive summary cards. Each card represents a core privacy principle and, when clicked, smoothly scrolls to the corresponding detailed section below. The full policy is presented in a collapsible accordion format to prevent overwhelming the user with a wall of text. This design prioritizes user experience, allowing for quick comprehension of key points while providing easy access to detailed information, thus building brand trust effectively. -->
+    <!-- Visualization & Content Choices: Source Info: Hismile Pakistan's privacy policy text. -> Goal: Enhance readability, build user trust, and inform clearly. -> Viz/Presentation Method: Key principles are visualized as interactive cards with Unicode icons. The full text is structured into a user-friendly accordion. -> Interaction: Click-to-scroll from cards to accordion sections, and click-to-expand/collapse for the accordion. -> Justification: This layered approach serves both users who want a quick summary and those who need detailed information, making a typically dense document accessible and easy to navigate. -> Library/Method: Vanilla JS for all interactions; Tailwind CSS for styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .urdu-text {
+            line-height: 2.1;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .accordion-button.active + .accordion-content {
+            max-height: 500px; 
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .accordion-button .icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-button.active .icon {
+            transform: rotate(180deg);
+        }
+        .summary-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-purple-700">Hismile™ پاکستان</h1>
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-700">رازداری کی پالیسی</h2>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <!-- Our Promise Section -->
+        <section id="summary" class="mb-16 text-center">
+            <p class="text-lg text-gray-600 mb-4">آپ کا اعتماد ہماری اولین ترجیح ہے۔</p>
+            <h2 class="text-3xl font-bold mb-8 text-gray-900">ہمارا وعدہ - ایک نظر میں</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="summary-card bg-white p-6 rounded-xl border border-gray-200 cursor-pointer" data-target="#section-1">
+                    <div class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-600 mb-4 text-3xl">📝</div>
+                    <h3 class="text-xl font-bold mb-2">صرف ضروری معلومات</h3>
+                    <p class="text-sm text-gray-600 urdu-text">ہم صرف آپ کا نام، فون اور پتہ لیتے ہیں جو آرڈر پہنچانے کے لیے لازمی ہیں۔</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="summary-card bg-white p-6 rounded-xl border border-gray-200 cursor-pointer" data-target="#section-2">
+                    <div class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-600 mb-4 text-3xl">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">واضح مقصد</h3>
+                    <p class="text-sm text-gray-600 urdu-text">آپ کی معلومات صرف آرڈر کی تصدیق اور آپ کے گھر تک ڈیلیوری کے لیے استعمال ہوتی ہیں۔</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="summary-card bg-white p-6 rounded-xl border border-gray-200 cursor-pointer" data-target="#section-3">
+                    <div class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-600 mb-4 text-3xl">🚫</div>
+                    <h3 class="text-xl font-bold mb-2">کوئی غیر ضروری اشتراک نہیں</h3>
+                    <p class="text-sm text-gray-600 urdu-text">آپ کا ڈیٹا کوریئر کمپنی کے علاوہ کسی کو فروخت یا شیئر نہیں کیا جاتا۔</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="summary-card bg-white p-6 rounded-xl border border-gray-200 cursor-pointer" data-target="#section-4">
+                    <div class="flex items-center justify-center w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-600 mb-4 text-3xl">🛡️</div>
+                    <h3 class="text-xl font-bold mb-2">معلومات کا تحفظ</h3>
+                    <p class="text-sm text-gray-600 urdu-text">ہم آپ کے ڈیٹا کو محفوظ رکھنے کے لیے مناسب حفاظتی اقدامات کرتے ہیں۔</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Policy Details Section -->
+        <section id="details" class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">مکمل تفصیلات</h2>
+            
+            <div class="max-w-4xl mx-auto space-y-3">
+                <!-- Accordion Item 1 -->
+                <div class="border border-gray-200 rounded-lg" id="section-1">
+                    <button class="accordion-button w-full text-right p-5 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                        <span class="font-bold text-lg">1. ہم کونسی معلومات اکٹھا کرتے ہیں؟</span>
+                        <span class="icon text-2xl transform">▼</span>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="urdu-text text-gray-700">ہم آپ سے صرف وہ بنیادی معلومات حاصل کرتے ہیں جو آپ کے آرڈر کو کامیابی سے آپ تک پہنچانے کے لیے ضروری ہوتی ہیں۔ ان معلومات میں شامل ہیں:</p>
+                        <ul class="list-disc list-inside mt-4 urdu-text text-gray-700 pr-4">
+                            <li>مکمل نام (Full Name)</li>
+                            <li>فون نمبر (Phone Number)</li>
+                            <li>مکمل رہائشی پتہ (Full Residential Address)، بشمول شہر اور قریبی ڈاکخانہ۔</li>
+                        </ul>
+                        <p class="urdu-text text-gray-700 mt-2">یہ معلومات آپ براہِ راست ہمارے فیس بک لیڈ فارم میں درج کرتے ہیں۔</p>
+                    </div>
+                </div>
+                <!-- Accordion Item 2 -->
+                <div class="border border-gray-200 rounded-lg" id="section-2">
+                    <button class="accordion-button w-full text-right p-5 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                        <span class="font-bold text-lg">2. ہم آپ کی معلومات کیوں اور کیسے استعمال کرتے ہیں؟</span>
+                        <span class="icon text-2xl transform">▼</span>
+                    </button>
+                    <div class="accordion-content px-5">
+                         <p class="urdu-text text-gray-700">آپ کی فراہم کردہ معلومات کو صرف اور صرف درج ذیل مقاصد کے لیے استعمال کیا جاتا ہے:</p>
+                         <ul class="list-disc list-inside mt-4 urdu-text text-gray-700 pr-4">
+                            <li>**آرڈر کی تصدیق:** ہمارا نمائندہ آپ کو فراہم کردہ فون نمبر پر کال کر کے آپ کے آرڈر کی تصدیق کرتا ہے۔</li>
+                            <li>**آرڈر کی ڈیلیوری:** آپ کا نام، پتہ اور فون نمبر استعمال کرتے ہوئے ہم آپ کا پارسل آپ کے گھر تک پہنچاتے ہیں۔</li>
+                            <li>**کسٹمر سپورٹ:** اگر ڈیلیوری کے دوران کوئی مسئلہ ہو یا آپ کو آرڈر سے متعلق کوئی سوال ہو تو آپ سے رابطہ کرنے کے لیے۔</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Accordion Item 3 -->
+                <div class="border border-gray-200 rounded-lg" id="section-3">
+                    <button class="accordion-button w-full text-right p-5 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                        <span class="font-bold text-lg">3. معلومات کا اشتراک (Information Sharing)</span>
+                        <span class="icon text-2xl transform">▼</span>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="urdu-text text-gray-700 font-bold">ہم آپ کی ذاتی معلومات کسی بھی تیسرے فریق کو مارکیٹنگ یا کسی اور مقصد کے لیے فروخت، کرائے پر یا شیئر نہیں کرتے۔</p>
+                        <p class="urdu-text text-gray-700 mt-4">آپ کی معلومات صرف ایک صورت میں شیئر کی جاتی ہیں:</p>
+                        <ul class="list-disc list-inside mt-2 urdu-text text-gray-700 pr-4">
+                           <li>**کوریئر کمپنی کے ساتھ:** آپ کا آرڈر آپ تک پہنچانے کے لیے، ہمیں آپ کا نام، پتہ اور فون نمبر ہماری منتخب کردہ کوریئر/ڈاک کمپنی کو فراہم کرنا پڑتا ہے۔ یہ ان کے لیے لازمی ہے تاکہ وہ آپ سے رابطہ کر سکیں اور پارسل صحیح جگہ پر ڈیلیور کر سکیں۔</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Accordion Item 4 -->
+                 <div class="border border-gray-200 rounded-lg" id="section-4">
+                    <button class="accordion-button w-full text-right p-5 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                        <span class="font-bold text-lg">4. معلومات کا تحفظ (Data Security)</span>
+                        <span class="icon text-2xl transform">▼</span>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="urdu-text text-gray-700">ہم آپ کی ذاتی معلومات کو غیر مجاز رسائی، غلط استعمال یا افشاء ہونے سے بچانے کے لیے مناسب حفاظتی اقدامات کرتے ہیں۔ آپ کا ڈیٹا ہمارے پاس ایک محفوظ ریکارڈ میں رکھا جاتا ہے اور آرڈر کی تکمیل کے بعد اسے غیر ضروری طور پر استعمال نہیں کیا جاتا۔</p>
+                    </div>
+                </div>
+                <!-- Accordion Item 5 -->
+                <div class="border border-gray-200 rounded-lg">
+                    <button class="accordion-button w-full text-right p-5 flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+                        <span class="font-bold text-lg">5. ہم سے رابطہ کریں (Contact Us)</span>
+                        <span class="icon text-2xl transform">▼</span>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="urdu-text text-gray-700">اگر اس رازداری کی پالیسی کے بارے میں آپ کے کوئی سوالات یا خدشات ہیں، تو براہِ مہربانی ہمارے فیس بک پیج پر ہمیں براہِ راست میسج کریں۔ ہم آپ کے سوالات کا جواب دینے میں خوشی محسوس کریں گے۔</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-5 text-center">
+            <p>&copy; 2025 Hismile™ Pakistan. تمام حقوق محفوظ ہیں۔</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            const summaryCards = document.querySelectorAll('.summary-card');
+
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const currentlyActive = document.querySelector('.accordion-button.active');
+                    if (currentlyActive && currentlyActive !== button) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    button.classList.toggle('active');
+                });
+            });
+
+            summaryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const targetId = card.dataset.target;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const targetButton = targetElement.querySelector('.accordion-button');
+                        if (targetButton && !targetButton.classList.contains('active')) {
+                             const currentlyActive = document.querySelector('.accordion-button.active');
+                             if (currentlyActive) {
+                                currentlyActive.classList.remove('active');
+                             }
+                            targetButton.classList.add('active');
+                        }
+                        
+                        const headerOffset = 80; // height of sticky header
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
